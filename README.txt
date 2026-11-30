@@ -1,0 +1,1 @@
+Add your actual screenshots from the running VCASTLE/browser app here, as required by the Guided Practice. Suggested names are listed in the root README.md. No screenshots are fabricated or included.

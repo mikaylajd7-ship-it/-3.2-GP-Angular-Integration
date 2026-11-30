@@ -1,0 +1,31 @@
+<div class="item">
+  <input
+    [id]="'todo-' + item.description"
+    type="checkbox"
+    [checked]="item.done"
+    (change)="item.done = !item.done" />
+  <label [for]="'todo-' + item.description" [class.completed]="item.done">
+    {{ item.description }}
+  </label>
+
+  <div class="btn-wrapper" *ngIf="!editable">
+    <button class="btn" type="button" (click)="editable = !editable">Edit</button>
+    <button class="btn btn-warn" type="button" (click)="remove.emit(item)">Delete</button>
+  </div>
+
+  <div *ngIf="editable">
+    <input
+      #editedItem
+      class="sm-text-input"
+      placeholder="edit item"
+      [value]="item.description"
+      (keyup.enter)="saveItem(editedItem.value)" />
+
+    <div class="btn-wrapper">
+      <button class="btn" type="button" (click)="editable = !editable">Cancel</button>
+      <button class="btn btn-save" type="button" (click)="saveItem(editedItem.value)">
+        Save
+      </button>
+    </div>
+  </div>
+</div>
