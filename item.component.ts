@@ -7,16 +7,34 @@ import { Item } from '../item';
   styleUrls: ['./item.component.css']
 })
 export class ItemComponent {
-  editable = false;
-
   @Input() item!: Item;
   @Output() remove = new EventEmitter<Item>();
 
-  saveItem(description: string): void {
-    const trimmedDescription = description.trim();
-    if (!trimmedDescription) return;
+  editable = false;
+  editedDescription = '';
 
-    this.editable = false;
+  startEdit(): void {
+    this.editedDescription = this.item.description;
+    this.editable = true;
+  }
+
+  saveItem(): void {
+    const trimmedDescription = this.editedDescription.trim();
+
+    if (!trimmedDescription) {
+      return;
+    }
+
     this.item.description = trimmedDescription;
+    this.editable = false;
+  }
+
+  cancelEdit(): void {
+    this.editedDescription = this.item.description;
+    this.editable = false;
+  }
+
+  toggleDone(): void {
+    this.item.done = !this.item.done;
   }
 }

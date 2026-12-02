@@ -1,31 +1,26 @@
-<div class="item">
-  <input
-    [id]="'todo-' + item.description"
-    type="checkbox"
-    [checked]="item.done"
-    (change)="item.done = !item.done" />
-  <label [for]="'todo-' + item.description" [class.completed]="item.done">
-    {{ item.description }}
+<div class="item-row" *ngIf="!editable; else editTemplate">
+  <label class="task-label" [class.completed]="item.done">
+    <input type="checkbox" [checked]="item.done" (change)="toggleDone()" [attr.aria-label]="'Mark ' + item.description + ' as ' + (item.done ? 'not done' : 'done')">
+    <span class="custom-check" aria-hidden="true"></span>
+    <span class="task-description">{{ item.description }}</span>
   </label>
 
-  <div class="btn-wrapper" *ngIf="!editable">
-    <button class="btn" type="button" (click)="editable = !editable">Edit</button>
-    <button class="btn btn-warn" type="button" (click)="remove.emit(item)">Delete</button>
-  </div>
-
-  <div *ngIf="editable">
-    <input
-      #editedItem
-      class="sm-text-input"
-      placeholder="edit item"
-      [value]="item.description"
-      (keyup.enter)="saveItem(editedItem.value)" />
-
-    <div class="btn-wrapper">
-      <button class="btn" type="button" (click)="editable = !editable">Cancel</button>
-      <button class="btn btn-save" type="button" (click)="saveItem(editedItem.value)">
-        Save
-      </button>
-    </div>
+  <div class="item-actions">
+    <button class="icon-button edit-button" type="button" (click)="startEdit()" [attr.aria-label]="'Edit ' + item.description" title="Edit">✎</button>
+    <button class="icon-button delete-button" type="button" (click)="remove.emit(item)" [attr.aria-label]="'Delete ' + item.description" title="Delete">×</button>
   </div>
 </div>
+
+<ng-template #editTemplate>
+  <div class="edit-row">
+    <input
+      class="edit-input"
+      type="text"
+      [(ngModel)]="editedDescription"
+      (keyup.enter)="saveItem()"
+      (keyup.escape)="cancelEdit()"
+      aria-label="Edit task description">
+    <button class="save-button" type="button" (click)="saveItem()">Save</button>
+    <button class="cancel-button" type="button" (click)="cancelEdit()">Cancel</button>
+  </div>
+</ng-template>

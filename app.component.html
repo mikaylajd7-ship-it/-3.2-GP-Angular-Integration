@@ -1,59 +1,58 @@
-<div class="main">
-  <h1>My To Do List</h1>
+<main class="page-shell">
+  <section class="todo-card" aria-labelledby="page-title">
+    <header class="card-header">
+      <p class="eyebrow">YOUR DAY, ORGANIZED</p>
+      <h1 id="page-title">My To Do List</h1>
+      <p class="subtitle">A little progress adds up.</p>
+    </header>
 
-  <label for="addItemInput">What would you like to do today?</label>
-  <input
-    #newItem
-    id="addItemInput"
-    class="lg-text-input"
-    placeholder="add an item"
-    (keyup.enter)="addItem(newItem.value); newItem.value = ''" />
+    <form class="add-form" (ngSubmit)="addItem()">
+      <label class="visually-hidden" for="new-item">What would you like to do today?</label>
+      <input
+        id="new-item"
+        name="newItem"
+        type="text"
+        [(ngModel)]="newItemDescription"
+        placeholder="What would you like to do today?"
+        autocomplete="off">
+      <button class="add-button" type="submit" [disabled]="!newItemDescription.trim()">Add</button>
+    </form>
 
-  <button
-    class="btn-primary"
-    type="button"
-    (click)="addItem(newItem.value); newItem.value = ''">
-    Add
-  </button>
+    <div class="summary-row">
+      <span>{{ remainingCount }} {{ remainingCount === 1 ? 'task' : 'tasks' }} left</span>
+      <button class="text-button" type="button" (click)="clearCompleted()" [disabled]="!hasCompletedItems">
+        Clear completed
+      </button>
+    </div>
 
-  <div class="btn-wrapper" aria-label="Filter items">
-    <button
-      class="btn btn-menu"
-      type="button"
-      [class.active]="filter === 'all'"
-      [attr.aria-pressed]="filter === 'all'"
-      (click)="filter = 'all'">
-      All
-    </button>
-    <button
-      class="btn btn-menu"
-      type="button"
-      [class.active]="filter === 'active'"
-      [attr.aria-pressed]="filter === 'active'"
-      (click)="filter = 'active'">
-      To Do
-    </button>
-    <button
-      class="btn btn-menu"
-      type="button"
-      [class.active]="filter === 'done'"
-      [attr.aria-pressed]="filter === 'done'"
-      (click)="filter = 'done'">
-      Done
-    </button>
-  </div>
+    <nav class="filters" aria-label="Filter tasks">
+      <button type="button" [class.selected]="filter === 'all'" [attr.aria-pressed]="filter === 'all'" (click)="setFilter('all')">All</button>
+      <button type="button" [class.selected]="filter === 'active'" [attr.aria-pressed]="filter === 'active'" (click)="setFilter('active')">To Do</button>
+      <button type="button" [class.selected]="filter === 'done'" [attr.aria-pressed]="filter === 'done'" (click)="setFilter('done')">Done</button>
+    </nav>
 
-  <h2>
-    {{ items.length }}
-    <span *ngIf="items.length === 1; else elseBlock">item</span>
-    <ng-template #elseBlock>items</ng-template>
-  </h2>
+    <div class="list-heading">
+      <h2>{{ items.length }} {{ items.length === 1 ? 'item' : 'items' }}</h2>
+      <span class="filter-caption">{{ filter === 'all' ? 'Everything' : filter === 'active' ? 'Still to do' : 'Completed' }}</span>
+    </div>
 
-  <ul>
-    <li *ngFor="let item of items">
-      <app-item [item]="item" (remove)="remove(item)"></app-item>
-    </li>
-  </ul>
+    <ul class="todo-list" *ngIf="items.length > 0; else emptyState">
+      <li *ngFor="let item of items">
+        <app-item [item]="item" (remove)="remove(item)"></app-item>
+      </li>
+    </ul>
 
-  <p class="empty-message" *ngIf="items.length === 0">No items in this view.</p>
-</div>
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <span class="empty-icon">✓</span>
+        <p>Nothing here right now.</p>
+        <span>Add a task or choose another filter.</span>
+      </div>
+    </ng-template>
+
+    <footer class="card-footer">
+      <span>Small steps. Big momentum.</span>
+    </footer>
+  </section>
+  <p class="page-note">Your personal space to keep track of the little things.</p>
+</main>
