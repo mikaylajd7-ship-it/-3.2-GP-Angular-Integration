@@ -1,12 +1,6 @@
-# Dependencies
 /node_modules
-/.angular
 /dist
-/out-tsc
-# IDE
-.idea/
-.vscode/*
-!.vscode/extensions.json
-# OS
+/.angular
+/coverage
+*.log
 .DS_Store
-Thumbs.db

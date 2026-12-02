@@ -1,51 +1,115 @@
-.item {
-  padding: 0.5rem 0 0.75rem;
-  text-align: left;
-  font-size: 1.1rem;
-  border-bottom: 1px solid #e5e5e5;
+.item-row {
+  display: flex;
+  min-height: 59px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.item label {
-  display: inline-block;
-  padding: 0 0 0 0.6rem;
-  font-size: 1.1rem;
-  font-weight: normal;
+.task-label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
   cursor: pointer;
 }
 
-.completed {
+.task-label input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.custom-check {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  place-items: center;
+  border: 1.5px solid #c9cad8;
+  border-radius: 6px;
+}
+
+.task-label input:checked + .custom-check {
+  background: #6966b8;
+  border-color: #6966b8;
+}
+
+.task-label input:checked + .custom-check::after {
+  content: "✓";
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.task-label input:focus-visible + .custom-check {
+  outline: 3px solid rgba(105, 102, 184, .25);
+}
+
+.task-description {
+  overflow-wrap: anywhere;
+  color: #373a4d;
+  font-size: 14px;
+}
+
+.task-label.completed .task-description {
+  color: #a2a5b2;
   text-decoration: line-through;
-  color: #666;
 }
 
-.btn-wrapper {
+.item-actions {
   display: flex;
-  justify-content: space-between;
-  margin-top: 0.8rem;
-  margin-bottom: 0.5rem;
+  gap: 4px;
+  opacity: .7;
 }
 
-.btn { flex-basis: 49%; }
-.btn-save { background: #000; color: #fff; border-color: #000; }
-.btn-save:hover { background: #444242; }
-.btn-warn { background: #b90000; color: #fff; border-color: #9a0000; }
-.btn-warn:hover { background: #9a0000; }
-.btn-warn:active { background: #e30000; border-color: #000; }
-
-.sm-text-input {
-  width: 100%;
-  padding: 0.5rem;
-  border: 2px solid #555;
-  display: block;
-  box-sizing: border-box;
-  font-size: 1rem;
-  margin: 1rem 0;
+.icon-button {
+  width: 30px;
+  height: 30px;
+  color: #85899b;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font-size: 19px;
 }
 
-/* Accessible custom checkbox styling */
-input[type="checkbox"] {
-  width: 1.1rem;
-  height: 1.1rem;
-  vertical-align: middle;
-  accent-color: #0d8dee;
+.icon-button:hover {
+  background: #f3f3f9;
+}
+
+.delete-button:hover {
+  color: #c44f65;
+}
+
+.edit-row {
+  display: flex;
+  gap: 7px;
+  padding: 11px 0;
+}
+
+.edit-input {
+  min-width: 0;
+  flex: 1;
+  padding: 9px 10px;
+  border: 1px solid #dcddeb;
+  border-radius: 7px;
+}
+
+.save-button, .cancel-button {
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.save-button {
+  color: #fff;
+  background: #6966b8;
+}
+
+.cancel-button {
+  color: #696d80;
+  background: #f0f0f5;
 }
